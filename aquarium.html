@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#182c32">
+<title>Luuk’s Aquarium — Bite’s Bakery</title>
+<style>
+:root{color-scheme:dark;--ink:#e8f5ef;--muted:#b7d0ce;--gold:#d9bd83;--glass:#d8f4ef;--deep:#102b39}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:12px;background:transparent;color:var(--ink);font-family:Georgia,'Times New Roman',serif;display:grid;place-items:start center}
+.aquarium-card{width:min(100%,560px);padding:7px 7px 6px;border:1px solid #8bb9b477;border-radius:15px;background:transparent;box-shadow:none}
+.heading{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:2px 5px 12px}
+.heading-copy{min-width:0}.eyebrow{font:9px/1.4 system-ui,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#d5b77d}.heading h1{margin:3px 0 0;font-size:clamp(19px,4vw,25px);font-weight:400;letter-spacing:.035em;color:#f0d6a6}.subtitle{font:10px system-ui,sans-serif;color:#b9b6a8;margin-top:3px;letter-spacing:.045em}
+.fish-mark{width:32px;height:24px;opacity:.8;flex:none;position:relative}.fish-mark:before{content:"";position:absolute;left:5px;top:6px;width:19px;height:12px;background:#d6b77c;border-radius:55% 48% 48% 55%}.fish-mark:after{content:"";position:absolute;left:0;top:7px;border-top:5px solid transparent;border-bottom:5px solid transparent;border-right:9px solid #d6b77c}
+.tank-frame{padding:7px;border:1px solid #b9a4779c;border-radius:12px;background:linear-gradient(135deg,#d4c09a55,#ffffff0b 32%,#0004);box-shadow:inset 0 0 0 1px #ffffff18,0 5px 16px #0005}
+.tank{position:relative;height:265px;overflow:hidden;border-radius:7px;isolation:isolate;background:linear-gradient(180deg,#63d4d0 0%,#22aeb8 24%,#087f9e 58%,#07506f 100%);box-shadow:inset 0 12px 25px #e4f8ff44,inset 0 -28px 36px #102e48aa}
+.tank:before{content:"";position:absolute;inset:0;z-index:8;pointer-events:none;background:linear-gradient(112deg,#fff6 0%,transparent 17%,transparent 73%,#e5ffff20 100%),linear-gradient(90deg,#dff8ff18,transparent 12%,transparent 88%,#dff8ff18);box-shadow:inset 0 0 0 1px #e9fffa30}
+.sunbeam{position:absolute;z-index:1;top:-25%;left:17%;width:34%;height:100%;transform:rotate(12deg);background:linear-gradient(180deg,#e8fff8c9, #b8f1f0 55%,transparent);filter:blur(13px);opacity:.58;animation:beam 9s ease-in-out infinite alternate, beamTint 24s ease-in-out infinite}
+.water-glow{position:absolute;z-index:1;inset:-20% -10% auto;height:48%;background:radial-gradient(ellipse at 48% 0%,#d9fff5b0,transparent 67%);opacity:.68;animation:glow 7s ease-in-out infinite alternate, glowTint 24s ease-in-out infinite}
+.caustic{position:absolute;z-index:1;top:0;left:-20%;width:140%;height:48%;opacity:.17;background:repeating-linear-gradient(102deg,transparent 0 26px,#e2ffff 28px,transparent 32px 58px);filter:blur(6px);animation:caustic 13s ease-in-out infinite alternate}
+.caustic.second{top:10%;left:-30%;height:58%;opacity:.09;transform:rotate(9deg);background:repeating-linear-gradient(78deg,transparent 0 39px,#d6fbff 41px,transparent 45px 78px);filter:blur(10px);animation:caustic2 19s ease-in-out infinite alternate}
+.day-night{position:absolute;z-index:1;inset:0;pointer-events:none;background:rgba(13,31,72,.0);animation:dayNight 42s ease-in-out infinite}
+.depth-haze{position:absolute;z-index:2;inset:0;pointer-events:none;background:linear-gradient(180deg,transparent 30%,rgba(12,51,68,.08) 100%);mix-blend-mode:multiply}
+.microbubble{position:absolute;z-index:4;bottom:22px;width:3px;height:3px;border:1px solid #eaffff99;border-radius:50%;animation:rise 8s linear infinite;opacity:0}
+.microbubble.m1{left:21%;animation-delay:-1s}.microbubble.m2{left:23%;width:4px;height:4px;animation-delay:-1.8s;animation-duration:8.5s}.microbubble.m3{left:25%;animation-delay:-2.6s;animation-duration:7.6s}.microbubble.m4{left:71%;animation-delay:-5s;animation-duration:9s}.microbubble.m5{left:74%;width:4px;height:4px;animation-delay:-5.7s;animation-duration:8s}
+.plant{position:absolute;z-index:2;bottom:19px;width:88px;height:130px;transform-origin:bottom center;opacity:.92;filter:drop-shadow(0 2px 2px #092a2b88);animation:sway 5s ease-in-out infinite alternate}
+.plant.left{left:5px}.plant.right{right:9px;transform:scale(.78);animation-delay:-2s}
+.plant i{position:absolute;bottom:0;left:42px;width:5px;height:100px;border-radius:100%;background:linear-gradient(#789f72,#315e56)}
+.plant i:before,.plant i:after{content:"";position:absolute;width:23px;height:58px;bottom:22px;background:linear-gradient(90deg,#477c68,#9bb27b);border-radius:100% 0 100% 0;transform:rotate(-27deg);transform-origin:bottom right}
+.plant i:after{left:4px;bottom:45px;transform:rotate(28deg) scaleX(-1);background:linear-gradient(90deg,#3d735f,#a3b77d)}
+.plant i:nth-child(2){left:25px;height:82px;transform:rotate(-18deg)}.plant i:nth-child(3){left:57px;height:92px;transform:rotate(17deg)}
+.rock{position:absolute;z-index:3;bottom:13px;background:linear-gradient(145deg,#8b8170,#464d49 65%,#293b3b);border-radius:48% 52% 30% 28%;box-shadow:inset 4px 3px 4px #ffffff2b,2px 4px 6px #092c2e88}.rock.one{left:65px;width:55px;height:27px;transform:rotate(-12deg)}.rock.two{right:67px;width:38px;height:19px;transform:rotate(10deg)}
+.gravel{position:absolute;z-index:4;left:0;right:0;bottom:0;height:20px;background:radial-gradient(ellipse at 10% 15%,#d0b88a 0 2px,transparent 3px),radial-gradient(ellipse at 25% 75%,#a89a78 0 2px,transparent 3px),radial-gradient(ellipse at 42% 25%,#d8c69a 0 2px,transparent 3px),radial-gradient(ellipse at 62% 65%,#b7a47f 0 2px,transparent 3px),radial-gradient(ellipse at 82% 25%,#d4bd8d 0 2px,transparent 3px),linear-gradient(#7e806d,#8c8169);background-size:42px 19px,53px 20px,37px 18px,48px 20px,45px 18px,100% 100%;box-shadow:0 -5px 12px #173f3d55}
+.fish{position:absolute;z-index:5;width:42px;height:42px;transition:filter .25s;image-rendering:pixelated;object-fit:contain;filter:drop-shadow(0 3px 2px #123b3b66);transform:translate3d(var(--move-x,0px),var(--move-y,0px),0) scaleX(var(--face,1));will-change:transform}
+.tank{cursor:crosshair;touch-action:manipulation}.fish.flee{filter:drop-shadow(0 4px 3px #062c3d99) brightness(1.12)}
+.fish.gold-a{width:52px;height:52px;top:31%;left:22%}
+.fish.angel{width:45px;height:45px;top:55%;left:61%}
+.fish.trout{width:39px;height:39px;top:20%;left:65%}
+.fish.gold-b{width:35px;height:35px;top:66%;left:28%;opacity:.88}
+.bubble{position:absolute;z-index:4;bottom:25px;width:5px;height:5px;border:1px solid #e7fffa9c;border-radius:50%;box-shadow:inset -1px -1px 2px #fff7;animation:rise 7s linear infinite}
+.bubble.b1{left:18%;animation-delay:-2s}.bubble.b2{left:35%;width:8px;height:8px;animation-delay:-5s;animation-duration:9s}.bubble.b3{left:76%;animation-delay:-3s;animation-duration:8s}.bubble.b4{left:88%;width:4px;height:4px;animation-delay:-6s}
+.tank-caption{position:absolute;z-index:7;right:10px;top:10px;font:9px system-ui,sans-serif;letter-spacing:.13em;text-transform:uppercase;color:#f4fff0a8;text-shadow:0 1px 3px #153b3d}
+.foot{display:flex;align-items:center;justify-content:center;padding:8px 4px 0}.foot p{margin:0;color:#b9d1ce;font:8px/1.2 system-ui,sans-serif;letter-spacing:.19em;text-transform:uppercase;opacity:.78}
+@keyframes swim{0%{transform:translate(0,0) scaleX(1)}47%{transform:translate(54px,-9px) scaleX(1)}50%{transform:translate(57px,-8px) scaleX(-1)}100%{transform:translate(-10px,13px) scaleX(-1)}}
+@keyframes swim-a{0%,100%{transform:translate(0,0) scaleX(1)}42%{transform:translate(48px,-8px) scaleX(1)}47%{transform:translate(52px,-7px) scaleX(-1)}85%{transform:translate(-12px,8px) scaleX(-1)}}
+@keyframes swim-b{0%,100%{transform:translate(0,0) scaleX(-1)}35%{transform:translate(-28px,9px) scaleX(-1)}40%{transform:translate(-32px,8px) scaleX(1)}78%{transform:translate(22px,-7px) scaleX(1)}}
+@keyframes swim-c{0%,100%{transform:translate(0,0) scaleX(1)}50%{transform:translate(36px,7px) scaleX(1)}55%{transform:translate(39px,6px) scaleX(-1)}}
+@keyframes swim-d{0%,100%{transform:translate(0,0) scaleX(-1)}45%{transform:translate(-22px,-6px) scaleX(-1)}50%{transform:translate(-25px,-5px) scaleX(1)}}
+@keyframes dart-away{0%{transform:translate(0,0) scaleX(var(--flip,1))}18%{transform:translate(calc(var(--dx)*.28),calc(var(--dy)*.28)) scaleX(var(--flip,1))}100%{transform:translate(var(--dx),var(--dy)) scaleX(var(--flip,1))}}
+@keyframes rise{0%{transform:translateY(0) scale(.75);opacity:0}12%{opacity:.8}85%{opacity:.55}100%{transform:translateY(-235px) scale(1.25);opacity:0}}
+@keyframes sway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}@keyframes beamTint{0%,100%{filter:blur(13px) hue-rotate(0deg);opacity:.58}34%{filter:blur(13px) hue-rotate(32deg);opacity:.66}68%{filter:blur(13px) hue-rotate(-34deg);opacity:.62}}@keyframes glowTint{0%,100%{filter:hue-rotate(0deg)}34%{filter:hue-rotate(35deg)}68%{filter:hue-rotate(-40deg)}}@keyframes beam{from{transform:translateX(-10px) rotate(12deg);opacity:.45}to{transform:translateX(25px) rotate(12deg);opacity:.8}}@keyframes glow{from{opacity:.45}to{opacity:.85}}@keyframes caustic{from{transform:translateX(-8%) translateY(-2%)}to{transform:translateX(8%) translateY(3%)}}
+@keyframes caustic2{from{transform:translateX(7%) rotate(7deg)}to{transform:translateX(-9%) rotate(11deg)}}
+@keyframes dayNight{0%,100%{background:rgba(13,31,72,0)}25%{background:rgba(25,61,105,.035)}50%{background:rgba(14,28,66,.16)}75%{background:rgba(28,48,94,.07)}}
+@media(max-width:440px){body{padding:12px 8px}.aquarium-card{padding:11px}.tank{height:225px}.fish.gold-a{width:45px;height:45px}.plant{transform:scale(.82);transform-origin:bottom left}.plant.right{transform:scale(.65);transform-origin:bottom right}.foot p{font-size:8px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main class="aquarium-card" aria-label="Luuk's aquarium ambient display">
+  <div class="tank-frame"><section class="tank" aria-label="A softly lit freshwater aquarium. Tap or click the water to watch the fish dart away.">
+    <div class="sunbeam"></div><div class="water-glow"></div><div class="caustic"></div><div class="caustic second"></div><div class="day-night"></div><div class="depth-haze"></div>
+    <div class="plant left" aria-hidden="true"><i></i><i></i><i></i></div><div class="plant right" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="rock one" aria-hidden="true"></div><div class="rock two" aria-hidden="true"></div>
+    <img class="fish gold-a" src="assets/fish/goldfish.png" alt="" draggable="false">
+    <img class="fish angel" src="assets/fish/angelfish.png" alt="" draggable="false">
+    <img class="fish trout" src="assets/fish/rainbow-trout.png" alt="" draggable="false">
+    <img class="fish gold-b" src="assets/fish/goldfish.png" alt="" draggable="false">
+    <span class="bubble b1"></span><span class="bubble b2"></span><span class="bubble b3"></span><span class="bubble b4"></span><span class="microbubble m1"></span><span class="microbubble m2"></span><span class="microbubble m3"></span><span class="microbubble m4"></span><span class="microbubble m5"></span>
+    <div class="gravel" aria-hidden="true"></div>
+  </section></div>
+  <footer class="foot"><p>Bite's Bakery</p></footer>
+</main>
+<script>
+(() => {
+  const tank = document.querySelector('.tank');
+  const fish = [...tank.querySelectorAll('.fish')];
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const states = fish.map((el, i) => ({
+    el, i,
+    x: 0, y: 0, vx: 0, vy: 0,
+    baseX: el.offsetLeft,
+    baseY: el.offsetTop,
+    phase: i * 1.73,
+    lastFace: getComputedStyle(el).transform.includes('matrix(-1') ? -1 : (i === 1 || i === 3 ? -1 : 1)
+  }));
+
+  // A single persistent position/velocity per fish prevents the ambient swim
+  // animation from snapping them back after a tap reaction.
+  let lastTime = performance.now();
+  function frame(now) {
+    const dt = Math.min((now - lastTime) / 1000, 0.035);
+    lastTime = now;
+    const w = tank.clientWidth, h = tank.clientHeight;
+    states.forEach((s) => {
+      const width = s.el.offsetWidth, height = s.el.offsetHeight;
+      const t = now / 1000;
+      const driftX = reducedMotion ? 0 : Math.sin(t * (0.32 + s.i * 0.025) + s.phase) * 18;
+      const driftY = reducedMotion ? 0 : Math.sin(t * 0.48 + s.phase) * 6;
+      const targetX = driftX, targetY = driftY;
+      const spring = 2.0, damping = 1.65;
+      s.vx += ((targetX - s.x) * spring - s.vx * damping) * dt;
+      s.vy += ((targetY - s.y) * spring - s.vy * damping) * dt;
+      s.x += s.vx * dt;
+      s.y += s.vy * dt;
+
+      // Keep the complete sprite inside the glass while retaining its new position.
+      const minX = 4 - s.baseX;
+      const maxX = w - width - 4 - s.baseX;
+      const minY = 4 - s.baseY;
+      const maxY = h - height - 22 - s.baseY;
+      if (s.x < minX) { s.x = minX; s.vx = Math.abs(s.vx) * .38; }
+      if (s.x > maxX) { s.x = maxX; s.vx = -Math.abs(s.vx) * .38; }
+      if (s.y < minY) { s.y = minY; s.vy = Math.abs(s.vy) * .38; }
+      if (s.y > maxY) { s.y = maxY; s.vy = -Math.abs(s.vy) * .38; }
+
+      const face = Math.abs(s.vx) > 5 ? (s.vx < 0 ? -1 : 1) : s.lastFace;
+      s.lastFace = face;
+      s.el.style.setProperty('--move-x', `${s.x}px`);
+      s.el.style.setProperty('--move-y', `${s.y}px`);
+      s.el.style.setProperty('--face', face);
+    });
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+
+  tank.addEventListener('pointerdown', (event) => {
+    const bounds = tank.getBoundingClientRect();
+    const px = event.clientX - bounds.left;
+    const py = event.clientY - bounds.top;
+    states.forEach((s) => {
+      const cx = s.baseX + s.x + s.el.offsetWidth / 2;
+      const cy = s.baseY + s.y + s.el.offsetHeight / 2;
+      let dx = cx - px, dy = cy - py;
+      let distance = Math.hypot(dx, dy);
+      if (distance < 1) {
+        const angle = (s.i + 1) * 1.91;
+        dx = Math.cos(angle); dy = Math.sin(angle); distance = 1;
+      }
+      // A quick impulse sends each fish away from the tap; spring-damping then
+      // eases it back into gentle swimming from its current location.
+      const impulse = 390 + (s.i % 3) * 55;
+      s.vx += dx / distance * impulse;
+      s.vy += dy / distance * impulse;
+      s.el.classList.add('flee');
+      clearTimeout(s.flashTimer);
+      s.flashTimer = setTimeout(() => s.el.classList.remove('flee'), 480);
+    });
+  });
+})();
+</script>
+</body>
+</html>
